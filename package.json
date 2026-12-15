@@ -1,0 +1,47 @@
+{
+  "name": "prd-lint",
+  "version": "0.1.0",
+  "description": "Lint product specs (PRDs) for vague language, unmeasurable goals, missing sections and leftover TODOs, with an optional Claude review.",
+  "type": "module",
+  "bin": {
+    "prd-lint": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "node src/cli.ts examples/sample-prd.md",
+    "format": "prettier --write src test",
+    "check": "tsc --noEmit && prettier --check src test && node --test test/*.test.ts",
+    "prepare": "tsc"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "keywords": [
+    "prd",
+    "product-management",
+    "lint",
+    "spec",
+    "claude",
+    "cli"
+  ],
+  "author": "Sukrit Phaopanich",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sukritgolinks/prd-lint.git"
+  }
+}
